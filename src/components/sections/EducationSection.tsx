@@ -41,10 +41,10 @@ export function EducationSection() {
     <section
       id="education"
       ref={sectionRef}
-      className="border-t border-black/[0.08] bg-[#F8F8F8] py-24 text-[#111111] sm:py-32"
+      className="scroll-mt-24 border-t border-black/[0.08] bg-[#F8F8F8] py-20 text-[#111111] sm:py-28"
       aria-labelledby="education-heading"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <p className="mb-4 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-[#111111]/45">

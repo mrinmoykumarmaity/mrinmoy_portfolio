@@ -20,6 +20,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://mrinmoyai.vercel.app'),
+  alternates: {
+    canonical: '/',
+  },
   title: `${PORTFOLIO.identity.name} — ${PORTFOLIO.identity.role} | Generative AI & Python`,
   description:
     'Portfolio of Mrinmoy Kumar Maity, a Junior AI/ML Engineer specializing in Generative AI, Python, AI Agents, RAG systems, FastAPI/Flask APIs, and networking tools.',
@@ -41,6 +45,7 @@ export const metadata: Metadata = {
     title: `${PORTFOLIO.identity.name} — ${PORTFOLIO.identity.role}`,
     description:
       'I build intelligent systems with Python and AI. Explore Candidate AI Representative (Own AI), Local VectorDB RAG, ResumeParser AI, and Python DPI Packet Analyzer.',
+    url: 'https://mrinmoyai.vercel.app',
     type: 'website',
     locale: 'en_IN',
     siteName: PORTFOLIO.identity.name,

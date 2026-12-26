@@ -84,28 +84,8 @@ export const PORTFOLIO = {
     resumePagePath: '/resume',
     bioHeadline: 'From complex problems\nto working software.',
     bioParagraphs: [
-      'I am a Junior AI/ML Engineer specializing in Generative AI, Python, and AI Agents, currently pursuing a Bachelor of Computer Applications (Computer Science) at Kharagpur College, West Bengal (expected November 2027).',
-      'During my six-week AI Automation and Intelligent Solutions internship with BharatCares (AICTE and IBM SkillsBuild), I strengthened my focus on turning practical workflows into reliable software. Across my recent projects, I have built FastAPI and Flask backends, local RAG pipelines running on Ollama without cloud API keys, Pydantic-validated LLM screening engines, and pure-Python deep packet inspection tooling.',
-    ],
-    focusAreas: [
-      {
-        number: '01',
-        title: 'Generative AI & Agents',
-        description:
-          'Building grounded LLM assistants, prompt-engineered extraction pipelines, LangChain/LangGraph workflows, and Pydantic-validated JSON outputs.',
-      },
-      {
-        number: '02',
-        title: 'Backend Engineering',
-        description:
-          'Shipping 23 typed API endpoints across FastAPI (9) and Flask (14), paired with React, Vite, streaming responses, and cloud deployments on Vercel and Render.',
-      },
-      {
-        number: '03',
-        title: 'Search, Data & Systems',
-        description:
-          'Implementing local RAG embeddings, vector index comparisons (brute-force, KD-tree, HNSW-style), SQL/MySQL analytics, and bounds-checked PCAP parsing with unittest.',
-      },
+      'I study Computer Applications (BCA) at Kharagpur College, West Bengal, graduating in November 2027, and focus on Python backend systems and applied AI.',
+      'During a six-week internship with BharatCares (AICTE and IBM SkillsBuild), I worked on AI automation and practical problem-solving workflows. My recent projects include a deployed multilingual assistant on FastAPI and Groq, an offline RAG search engine running on Ollama, a Pydantic-validated résumé screening pipeline, and a pure-Python deep packet inspector ported from C++.',
     ],
   },
 

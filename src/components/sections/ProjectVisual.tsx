@@ -12,13 +12,26 @@ interface ProjectVisualProps {
 export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
   if (project.screenshotSrc) {
     return (
-      <div className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#F2F2F5] p-4 sm:p-6 ${className}`}>
-        <div className="relative h-full w-full overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_18px_50px_rgba(12,0,46,0.12)]">
+      <div className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#F2F2F5] p-3.5 sm:p-6 ${className}`}>
+        <div className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_18px_48px_rgba(12,0,46,0.1)]">
+          <div className="flex h-7 shrink-0 items-center justify-between border-b border-black/[0.07] bg-[#FAFAFC] px-3">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-2 w-2 rounded-full bg-black/15" />
+              <span className="h-2 w-2 rounded-full bg-black/15" />
+              <span className="h-2 w-2 rounded-full bg-black/15" />
+            </div>
+            <span className="truncate font-mono text-[0.62rem] text-[#111111]/45">
+              {project.liveUrl ? project.liveUrl.replace(/^https?:\/\//, '') : project.title}
+            </span>
+            <span className="w-6" aria-hidden="true" />
+          </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={project.screenshotSrc}
             alt={`${project.title} live interface`}
-            className="h-full w-full object-cover object-left-top"
+            decoding="async"
+            loading="lazy"
+            className="min-h-0 w-full flex-1 object-cover object-left-top"
           />
         </div>
       </div>

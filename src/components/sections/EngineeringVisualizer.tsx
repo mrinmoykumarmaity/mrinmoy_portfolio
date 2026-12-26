@@ -209,11 +209,11 @@ function GenAIExtractionViz() {
 const VEC_POINTS = [
   { id: 'c1', label: 'FastAPI routes', x: 78, y: 58, vec: [0.92, 0.25, 0.8] },
   { id: 'c2', label: 'Pydantic JSON', x: 112, y: 86, vec: [0.85, 0.36, 0.72] },
-  { id: 'c3', label: 'Ollama Llama 3.2', x: 248, y: 64, vec: [0.22, 0.94, 0.45] },
-  { id: 'c4', label: 'nomic-embed-text', x: 280, y: 92, vec: [0.18, 0.9, 0.56] },
-  { id: 'c5', label: 'PCAP header read', x: 162, y: 146, vec: [0.35, 0.18, 0.95] },
-  { id: 'c6', label: 'TLS SNI filter', x: 196, y: 134, vec: [0.32, 0.15, 0.91] },
-  { id: 'c7', label: 'KD-tree index', x: 230, y: 102, vec: [0.42, 0.82, 0.5] },
+  { id: 'c3', label: 'Ollama Llama 3.2', x: 242, y: 54, vec: [0.22, 0.94, 0.45] },
+  { id: 'c4', label: 'nomic-embed-text', x: 256, y: 128, vec: [0.18, 0.9, 0.56] },
+  { id: 'c5', label: 'PCAP header read', x: 162, y: 152, vec: [0.35, 0.18, 0.95] },
+  { id: 'c6', label: 'TLS SNI filter', x: 196, y: 140, vec: [0.32, 0.15, 0.91] },
+  { id: 'c7', label: 'KD-tree index', x: 204, y: 94, vec: [0.42, 0.82, 0.5] },
 ] as const;
 
 const RAG_QUERIES = [
@@ -604,7 +604,9 @@ export function EngineeringVisualizer({
         </span>
       </div>
 
-      <div>{renderDiagram()}</div>
+      <div key={activeIndex} style={{ animation: 'viz-enter 0.35s ease-out both' }}>
+        {renderDiagram()}
+      </div>
     </div>
   );
 }

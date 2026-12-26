@@ -38,10 +38,10 @@ export function ExpertiseSection() {
     <section
       id="expertise"
       ref={sectionRef}
-      className="scroll-mt-24 border-t border-black/[0.08] bg-[#FAFAFA] pt-32 pb-24 text-[#111111] sm:pt-36 sm:pb-32"
+      className="scroll-mt-24 border-t border-black/[0.08] bg-[#FAFAFA] pt-28 pb-24 text-[#111111] sm:pt-32 sm:pb-28"
       aria-labelledby="expertise-heading"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-14">
         <div className="mb-14 max-w-2xl sm:mb-20">
           <p className="mb-4 font-mono text-[0.72rem] font-normal uppercase tracking-[0.16em] text-[#111111]/50">
             Engineering &amp; Skills
@@ -69,8 +69,8 @@ export function ExpertiseSection() {
                 return (
                   <article
                     key={item.id}
-                    className={`expertise-step py-10 transition-opacity duration-300 sm:py-12 ${
-                      isActive ? 'opacity-100' : 'opacity-100 lg:opacity-45 lg:hover:opacity-85'
+                    className={`expertise-step py-9 transition-opacity duration-300 sm:py-12 ${
+                      isActive ? 'opacity-100' : 'opacity-100 lg:opacity-72 lg:hover:opacity-100'
                     }`}
                     onMouseEnter={() => setActiveIndex(index)}
                   >

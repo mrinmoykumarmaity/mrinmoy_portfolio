@@ -61,10 +61,10 @@ export function ProjectsGallery() {
     <section
       id="projects"
       ref={sectionRef}
-      className="bg-white py-24 text-[#111111] sm:py-32 lg:py-36"
+      className="scroll-mt-24 bg-white py-20 text-[#111111] sm:py-28 lg:py-32"
       aria-labelledby="projects-heading"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-14">
         <div className="mb-16 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-4 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-[#111111]/45">

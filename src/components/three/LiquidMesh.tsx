@@ -9,13 +9,12 @@ import {
 } from '@/shaders/liquidShaders';
 
 interface LiquidMeshProps {
-  /** 0 = active preloader organic morph, 1 = settled hero dark liquid centerpiece */
   progressRef: React.MutableRefObject<number>;
-  /** Whether intro is still running */
   introActive: boolean;
+  isMobile: boolean;
 }
 
-export function LiquidMesh({ progressRef, introActive }: LiquidMeshProps) {
+export function LiquidMesh({ progressRef, introActive, isMobile }: LiquidMeshProps) {
   const { size } = useThree();
   const pointerSmoothed = useRef(new THREE.Vector2(0, 0));
 
@@ -33,13 +32,20 @@ export function LiquidMesh({ progressRef, introActive }: LiquidMeshProps) {
           uMorph: { value: 0 },
           uScroll: { value: 0 },
           uIntro: { value: 1 },
-          uResolution: { value: new THREE.Vector2(Math.max(1, size.width), Math.max(1, size.height)) },
+          uQuality: { value: isMobile ? 0.65 : 1.0 },
+          uResolution: {
+            value: new THREE.Vector2(Math.max(1, size.width), Math.max(1, size.height)),
+          },
           uPointer: { value: new THREE.Vector2(0, 0) },
         },
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
+
+  useEffect(() => {
+    material.uniforms.uQuality.value = isMobile ? 0.65 : 1.0;
+  }, [isMobile, material]);
 
   useEffect(() => {
     material.uniforms.uResolution.value.set(
@@ -59,7 +65,6 @@ export function LiquidMesh({ progressRef, introActive }: LiquidMeshProps) {
     const dt = Math.min(delta, 0.05);
     pointerSmoothed.current.lerp(state.pointer, 1 - Math.exp(-dt * 4.0));
 
-    // Compute hero scroll progress directly from live scrollY so it can NEVER get stuck at 1
     const vh = Math.max(1, window.innerHeight);
     const liveScroll = Math.max(0, Math.min(1, window.scrollY / vh));
 

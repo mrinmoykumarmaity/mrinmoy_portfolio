@@ -58,7 +58,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-[#0B0B0B] text-[#F5F5F5]"
+      className="scroll-mt-20 bg-[#0B0B0B] text-[#F5F5F5]"
       aria-labelledby="contact-heading"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 pt-28 pb-10 sm:px-10 sm:pt-24 sm:pb-12 lg:px-14">
