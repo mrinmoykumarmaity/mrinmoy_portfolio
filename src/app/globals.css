@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --midnight: #0c002e;
+  --dark-purple: #20133a;
+  --purple-black: #110433;
+  --electric-violet: #9200ff;
+  --hot-pink: #ef008c;
+  --crimson: #ff1744;
+  --pure-white: #ffffff;
+  --surface-light: #f8f8f8;
+  --ink-dark: #111111;
+  --ink-muted-dark: rgba(17, 17, 17, 0.62);
+  --ink-muted-light: rgba(255, 255, 255, 0.68);
+  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-light: rgba(17, 17, 17, 0.12);
+}
+
+@theme inline {
+  --color-midnight: var(--midnight);
+  --color-dark-purple: var(--dark-purple);
+  --color-purple-black: var(--purple-black);
+  --color-electric-violet: var(--electric-violet);
+  --color-hot-pink: var(--hot-pink);
+  --color-crimson: var(--crimson);
+  --color-surface-light: var(--surface-light);
+  --color-ink-dark: var(--ink-dark);
+  --font-sans: var(--font-geist), "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--midnight);
+    color: var(--pure-white);
+    font-family: var(--font-geist), "Geist", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--midnight);
+    color: var(--pure-white);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(239, 0, 140, 0.34);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hot-pink);
+    outline-offset: 3px;
+  }
+}
+
+/* Signature horizontal gradient typography: Crimson -> Hot Pink -> Electric Violet */
+.text-gradient-brand {
+  background: linear-gradient(90deg, #ff1744 0%, #ef008c 48%, #9200ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient-brand {
+  background: linear-gradient(90deg, #ff1744 0%, #ef008c 50%, #9200ff 100%);
+}
+
+/* Subtle atmospheric film noise overlay — NEVER sets position so Tailwind fixed/relative always win */
+.atmosphere-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  z-index: 1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.55px, transparent 0.55px);
+  background-size: 4px 4px;
+}
+
+/* Masked word-by-word reveal */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.word-mask-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Animated editorial link underline */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Smooth technology marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+/* Static atmospheric fallback when WebGL is unavailable or reduced motion is requested */
+.liquid-fallback-orb {
+  background:
+    radial-gradient(circle at 32% 30%, rgba(239, 0, 140, 0.48), transparent 46%),
+    radial-gradient(circle at 68% 68%, rgba(146, 0, 255, 0.52), transparent 52%),
+    radial-gradient(circle at 50% 48%, rgba(255, 23, 68, 0.25), rgba(16, 3, 41, 0.92) 72%);
+  filter: blur(2px);
+  box-shadow:
+    inset 0 0 80px rgba(239, 0, 140, 0.22),
+    0 0 120px rgba(146, 0, 255, 0.28);
+}
+
+@keyframes viz-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes viz-scan {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(108px);
+    opacity: 0.85;
+  }
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .word-mask-inner {
+    transform: none !important;
+  }
+
+  .link-underline::after {
+    transition: none;
+  }
+}
+
+/* Crisp 1-page A4 print layout for /resume */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
