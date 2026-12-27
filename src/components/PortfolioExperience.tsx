@@ -112,6 +112,13 @@ export function PortfolioExperience() {
 
   return (
     <div ref={rootRef} className="relative min-h-screen bg-[#0C002E]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-[#111111] focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <div
         className="pointer-events-none fixed inset-0 z-0 h-screen w-screen overflow-hidden bg-[#0C002E]"
         aria-hidden="true"
@@ -133,7 +140,7 @@ export function PortfolioExperience() {
         <Navbar />
       </div>
 
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10">
         <div
           className={`transition-opacity duration-500 ${
             introActive ? 'pointer-events-none opacity-0' : 'opacity-100'
@@ -148,8 +155,8 @@ export function PortfolioExperience() {
         >
           <TechMarquee />
           <AboutSection />
-          <ExpertiseSection />
           <ProjectsGallery />
+          <ExpertiseSection />
           <EducationSection />
         </div>
 

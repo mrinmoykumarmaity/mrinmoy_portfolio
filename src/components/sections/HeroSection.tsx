@@ -122,9 +122,28 @@ export function HeroSection({ introDone }: HeroSectionProps) {
           </span>
         </h1>
 
-        <p className="mt-5 max-w-[54ch] text-[0.96rem] font-light tracking-[-0.01em] text-white/68 sm:text-[1.04rem]">
+        <p className="mt-5 max-w-[54ch] text-[0.96rem] font-normal tracking-[-0.01em] text-white/75 sm:text-[1.04rem]">
           {PORTFOLIO.identity.specialization}
         </p>
+
+        <ul
+          aria-label="Key verified qualifications"
+          className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-white/15 pt-5 font-mono text-[0.68rem] uppercase tracking-[0.11em] text-white/82 drop-shadow-[0_1px_10px_rgba(12,0,46,0.9)] sm:text-[0.72rem]"
+        >
+          <li>BharatCares AI Intern</li>
+          <li aria-hidden="true" className="hidden text-white/25 sm:inline">
+            ·
+          </li>
+          <li>9 FastAPI + 14 Flask Routes</li>
+          <li aria-hidden="true" className="hidden text-white/25 sm:inline">
+            ·
+          </li>
+          <li>Local Ollama RAG</li>
+          <li aria-hidden="true" className="hidden text-white/25 sm:inline">
+            ·
+          </li>
+          <li>BCA Nov 2027</li>
+        </ul>
       </div>
 
       {/* Minimal bottom utility bar with View Resume & Download Resume */}

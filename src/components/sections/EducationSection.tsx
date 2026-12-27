@@ -51,6 +51,7 @@ export function EducationSection() {
               Experience &amp; Education
             </p>
             <MaskedHeading
+              id="education-heading"
               text={'Practical training\n& academic foundation.'}
               as="h2"
               className="text-[clamp(2rem,3.6vw,3.2rem)] font-light leading-[1.08] tracking-[-0.035em] text-[#111111]"

@@ -6,11 +6,6 @@ export interface ExpertiseItem {
   description: string;
   exampleLabel: string;
   exampleProjectSlug: string;
-  geometry: 'icosahedron' | 'torusKnot' | 'octahedron' | 'torus' | 'dodecahedron' | 'sphereCluster';
-  primaryColor: string;
-  secondaryColor: string;
-  noiseFreq: number;
-  noiseAmp: number;
 }
 
 export interface ProjectCaseStudy {
@@ -215,11 +210,6 @@ export const PORTFOLIO = {
         'Clean server-side logic, binary parsing, strict schema validation, and standard-library tooling verified with automated unit tests.',
       exampleLabel: 'Python DPI Packet Analyzer: 0 parse errors on 77 packets, 5 unittest cases passing',
       exampleProjectSlug: 'python-dpi-packet-analyzer',
-      geometry: 'icosahedron',
-      primaryColor: '#9200FF',
-      secondaryColor: '#EF008C',
-      noiseFreq: 1.5,
-      noiseAmp: 0.24,
     },
     {
       id: 'ai-agents',
@@ -230,11 +220,6 @@ export const PORTFOLIO = {
         'Grounded LLM assistants and structured PDF/DOCX extraction pipelines returning Pydantic-validated JSON and ranked match scores.',
       exampleLabel: 'ResumeParser AI: Llama 3.3 70B on Groq with 0–100 candidate scoring',
       exampleProjectSlug: 'resumeparser-ai',
-      geometry: 'torusKnot',
-      primaryColor: '#EF008C',
-      secondaryColor: '#FF1744',
-      noiseFreq: 1.8,
-      noiseAmp: 0.16,
     },
     {
       id: 'rag-vectordb',
@@ -245,11 +230,6 @@ export const PORTFOLIO = {
         'Offline document Q&A with overlapping chunking (250 words, 30 overlap) comparing brute-force, KD-tree, and HNSW-style indexes.',
       exampleLabel: 'AI-Powered Vector Database and RAG System: live 2D cluster over 20 16-D vectors',
       exampleProjectSlug: 'ai-vectordb-rag-system',
-      geometry: 'sphereCluster',
-      primaryColor: '#9200FF',
-      secondaryColor: '#4A00E0',
-      noiseFreq: 2.2,
-      noiseAmp: 0.2,
     },
     {
       id: 'api-development',
@@ -260,11 +240,6 @@ export const PORTFOLIO = {
         'Typed streaming and REST endpoints for candidate Q&A, interview question generation, vector search, benchmarking, and document management.',
       exampleLabel: '23 endpoints across FastAPI (9) and Flask (14) services',
       exampleProjectSlug: 'candidate-ai-representative',
-      geometry: 'torus',
-      primaryColor: '#C800FF',
-      secondaryColor: '#EF008C',
-      noiseFreq: 1.4,
-      noiseAmp: 0.18,
     },
     {
       id: 'data-analytics',
@@ -275,11 +250,6 @@ export const PORTFOLIO = {
         'SQL modeling, exploratory data analysis, vector distance metrics, and flow-level TLS SNI, HTTP Host, and DNS inspection.',
       exampleLabel: '19 applications classified across 27 flows (short-domain bug fixed for t.co)',
       exampleProjectSlug: 'python-dpi-packet-analyzer',
-      geometry: 'octahedron',
-      primaryColor: '#FF1744',
-      secondaryColor: '#9200FF',
-      noiseFreq: 1.6,
-      noiseAmp: 0.2,
     },
     {
       id: 'cloud-deployment',
@@ -290,11 +260,6 @@ export const PORTFOLIO = {
         'Deploying React and Vite frontends on Vercel paired with FastAPI backends on Render, Streamlit utilities, and clean Git workflows.',
       exampleLabel: 'Candidate AI Representative deployed live on Vercel and Render',
       exampleProjectSlug: 'candidate-ai-representative',
-      geometry: 'dodecahedron',
-      primaryColor: '#6D00FF',
-      secondaryColor: '#FF1744',
-      noiseFreq: 1.2,
-      noiseAmp: 0.22,
     },
   ] satisfies ExpertiseItem[],
 

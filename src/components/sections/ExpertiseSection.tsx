@@ -47,6 +47,7 @@ export function ExpertiseSection() {
             Engineering &amp; Skills
           </p>
           <MaskedHeading
+            id="expertise-heading"
             text={'How I build systems\nend to end.'}
             as="h2"
             className="text-[clamp(2rem,3.8vw,3.35rem)] font-light leading-[1.08] tracking-[-0.035em] text-[#111111]"

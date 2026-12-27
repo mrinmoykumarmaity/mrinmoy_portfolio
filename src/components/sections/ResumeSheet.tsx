@@ -22,7 +22,7 @@ export function ResumeSheet() {
       <div className="mx-auto mb-6 flex w-full max-w-[850px] flex-wrap items-center justify-between gap-3 px-4 print:hidden">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#111111]/75 transition-colors hover:text-[#1d4ed8]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#111111]/75 transition-colors hover:text-[#7C3AED]"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
           <span>Back to portfolio</span>
@@ -32,7 +32,7 @@ export function ResumeSheet() {
           <a
             href={PORTFOLIO.identity.resumeUrl}
             download={PORTFOLIO.identity.resumeDownloadName}
-            className="inline-flex items-center gap-2 rounded-full border border-[#1e3a8a]/30 bg-white px-4 py-2 text-xs font-medium text-[#1e3a8a] transition-colors hover:bg-[#eff6ff]"
+            className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-xs font-medium text-[#111111] transition-colors hover:border-[#7C3AED] hover:text-[#7C3AED]"
           >
             <Download className="h-3.5 w-3.5" strokeWidth={1.7} />
             <span>Download PDF</span>
@@ -40,7 +40,7 @@ export function ResumeSheet() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1e3a8a] px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#172554]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#111111] px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#7C3AED]"
           >
             <Printer className="h-3.5 w-3.5" strokeWidth={1.7} />
             <span>Print / Save as PDF</span>

@@ -34,9 +34,36 @@ export function CustomCursor() {
     let currentX = -400;
     let currentY = -400;
 
+    const animate = () => {
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      currentX += dx * 0.18;
+      currentY += dy * 0.18;
+
+      if (glowRef.current) {
+        glowRef.current.style.transform = `translate3d(${currentX - 180}px, ${currentY - 180}px, 0)`;
+      }
+      if (badgeRef.current) {
+        badgeRef.current.style.transform = `translate3d(${currentX + 18}px, ${currentY - 16}px, 0)`;
+      }
+
+      if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const scheduleFrame = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+
     const handleMove = (e: PointerEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
+      scheduleFrame();
 
       const el = e.target as HTMLElement | null;
       if (el?.closest('[data-cursor="view"]')) {
@@ -52,26 +79,13 @@ export function CustomCursor() {
       setMode('default');
     };
 
-    const animate = () => {
-      currentX += (targetX - currentX) * 0.16;
-      currentY += (targetY - currentY) * 0.16;
-      if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${currentX - 180}px, ${currentY - 180}px, 0)`;
-      }
-      if (badgeRef.current) {
-        badgeRef.current.style.transform = `translate3d(${currentX + 18}px, ${currentY - 16}px, 0)`;
-      }
-      rafId = requestAnimationFrame(animate);
-    };
-
     window.addEventListener('pointermove', handleMove, { passive: true });
     document.addEventListener('mouseleave', handleLeave);
-    rafId = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener('pointermove', handleMove);
       document.removeEventListener('mouseleave', handleLeave);
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, [enabled]);
 

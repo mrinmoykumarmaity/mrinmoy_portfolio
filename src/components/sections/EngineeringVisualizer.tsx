@@ -33,7 +33,7 @@ const REQUEST_MODES = [
     route: '/match',
     schema: 'JDMatchRequest',
     step: 'score_candidate()',
-    response: '{ "score": 84, "missing": ["Docker"] }',
+    response: '{ "score": "0..100", "missing_skills": "list[str]" }',
   },
   {
     id: 'health',
@@ -41,7 +41,7 @@ const REQUEST_MODES = [
     route: '/health',
     schema: 'None',
     step: 'read_status()',
-    response: '{ "status": "ok", "routes": 23 }',
+    response: '{ "fastapi_routes": 9, "flask_routes": 14 }',
   },
 ] as const;
 
@@ -123,23 +123,25 @@ const DOC_SAMPLES = {
   pdf: {
     file: 'candidate_resume.pdf',
     parser: 'pypdf',
-    lines: ['Mrinmoy Kumar Maity', 'BCA · Kharagpur College', 'Skills: Python, FastAPI, RAG'],
-    json: `{
-  "skills": ["Python", "FastAPI", "RAG"],
-  "education": "BCA, Kharagpur College",
-  "experience": "BharatCares Intern",
-  "projects": 4
+    lines: ['Skills & Tooling', 'Education History', 'Experience & Projects'],
+    json: `// Pydantic output schema
+{
+  "skills": "list[str]",
+  "education": "list[Education]",
+  "experience": "list[Experience]",
+  "projects": "list[Project]"
 }`,
   },
   docx: {
     file: 'applicant_cv.docx',
     parser: 'python-docx',
     lines: ['Structured Paragraphs', 'Tables & Bullet Lists', 'Job Description Targets'],
-    json: `{
-  "skills": ["Python", "SQL", "Pydantic"],
-  "match_score": 82,
-  "ranked": true,
-  "missing_skills": ["Kubernetes"]
+    json: `// JD matching contract
+{
+  "score": "int (0..100)",
+  "ranked": "bool",
+  "missing_skills": "list[str]",
+  "validated_by": "Pydantic"
 }`,
   },
 } as const;
@@ -210,7 +212,7 @@ const VEC_POINTS = [
   { id: 'c1', label: 'FastAPI routes', x: 78, y: 58, vec: [0.92, 0.25, 0.8] },
   { id: 'c2', label: 'Pydantic JSON', x: 112, y: 86, vec: [0.85, 0.36, 0.72] },
   { id: 'c3', label: 'Ollama Llama 3.2', x: 242, y: 54, vec: [0.22, 0.94, 0.45] },
-  { id: 'c4', label: 'nomic-embed-text', x: 256, y: 128, vec: [0.18, 0.9, 0.56] },
+  { id: 'c4', label: 'nomic-embed-text', x: 286, y: 146, vec: [0.18, 0.9, 0.56] },
   { id: 'c5', label: 'PCAP header read', x: 162, y: 152, vec: [0.35, 0.18, 0.95] },
   { id: 'c6', label: 'TLS SNI filter', x: 196, y: 140, vec: [0.32, 0.15, 0.91] },
   { id: 'c7', label: 'KD-tree index', x: 204, y: 94, vec: [0.42, 0.82, 0.5] },
@@ -300,9 +302,9 @@ function RagVectorViz() {
               />
               {isMatch && (
                 <text
-                  x={pt.x > 210 ? pt.x - 10 : pt.x + 9}
+                  x={pt.id === 'c7' || pt.x > 210 ? pt.x - 10 : pt.x + 9}
                   y={pt.y + 3}
-                  textAnchor={pt.x > 210 ? 'end' : 'start'}
+                  textAnchor={pt.id === 'c7' || pt.x > 210 ? 'end' : 'start'}
                   fontSize="9"
                   fill="#111111"
                   fontFamily="var(--font-geist-mono), monospace"
@@ -416,7 +418,7 @@ function ApiFlowViz() {
 
 const DATASETS = {
   packets: {
-    caption: 'Test capture outcome (verified, 77 packets)',
+    caption: 'Verified DPI test capture (77 packets)',
     bars: [
       { label: 'Forwarded', value: 71, max: 77, accent: true },
       { label: 'Dropped', value: 6, max: 77, accent: false },
@@ -424,19 +426,19 @@ const DATASETS = {
       { label: 'Apps', value: 19, max: 77, accent: false },
     ],
   },
-  sample: {
-    caption: 'Illustrative sample distribution (demo)',
+  architecture: {
+    caption: 'Verified counts across featured projects',
     bars: [
-      { label: 'Python', value: 92, max: 100, accent: true },
-      { label: 'SQL', value: 74, max: 100, accent: false },
-      { label: 'Pandas', value: 81, max: 100, accent: false },
-      { label: 'Power BI', value: 68, max: 100, accent: false },
+      { label: 'Flask API', value: 14, max: 27, accent: false },
+      { label: 'FastAPI', value: 9, max: 27, accent: true },
+      { label: '16-D Vecs', value: 20, max: 27, accent: false },
+      { label: 'DPI Tests', value: 5, max: 27, accent: false },
     ],
   },
 } as const;
 
 function DataAnalyticsViz() {
-  const [datasetKey, setDatasetKey] = useState<'packets' | 'sample'>('packets');
+  const [datasetKey, setDatasetKey] = useState<'packets' | 'architecture'>('packets');
   const [hovered, setHovered] = useState<string | null>(null);
   const data = DATASETS[datasetKey];
 
@@ -446,7 +448,7 @@ function DataAnalyticsViz() {
         <div className="flex gap-1.5">
           {([
             ['packets', 'Packet Capture'],
-            ['sample', 'Sample Metrics'],
+            ['architecture', 'Repo Counts'],
           ] as const).map(([key, label]) => (
             <button
               key={key}

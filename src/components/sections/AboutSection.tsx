@@ -52,6 +52,7 @@ export function AboutSection() {
               About
             </p>
             <MaskedHeading
+              id="about-heading"
               text={PORTFOLIO.identity.bioHeadline}
               as="h2"
               className="text-[clamp(2rem,4vw,3.45rem)] font-light leading-[1.08] tracking-[-0.035em] text-[#111111]"

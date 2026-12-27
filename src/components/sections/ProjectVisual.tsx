@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { ProjectCaseStudy } from '@/data/portfolio';
 
 interface ProjectVisualProps {
@@ -25,14 +26,15 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
             </span>
             <span className="w-6" aria-hidden="true" />
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={project.screenshotSrc}
-            alt={`${project.title} live interface`}
-            decoding="async"
-            loading="lazy"
-            className="min-h-0 w-full flex-1 object-cover object-left-top"
-          />
+          <div className="relative min-h-0 w-full flex-1">
+            <Image
+              src={project.screenshotSrc}
+              alt={`${project.title} live interface`}
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover object-left-top"
+            />
+          </div>
         </div>
       </div>
     );
@@ -133,8 +135,8 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
 
             <div className="space-y-2 rounded-xl border border-black/10 bg-white p-4 shadow-[0_8px_24px_rgba(17,17,17,0.05)]">
               <div className="mb-1 flex items-center justify-between text-[0.72rem]">
-                <span className="font-medium text-[#111111]/85">Match scoring weights</span>
-                <span className="font-mono text-[#6E35B8]">0–100 scale</span>
+                <span className="font-medium text-[#111111]/85">Validated JSON schema</span>
+                <span className="font-mono text-[#6E35B8]">Pydantic typed</span>
               </div>
               {[
                 ['Skills extraction', 'JSON'],

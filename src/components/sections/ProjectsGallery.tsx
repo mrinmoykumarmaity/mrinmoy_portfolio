@@ -71,6 +71,7 @@ export function ProjectsGallery() {
               Featured work
             </p>
             <MaskedHeading
+              id="projects-heading"
               text="Selected projects"
               as="h2"
               className="text-[clamp(2.15rem,4.4vw,4rem)] font-light leading-[1.05] tracking-[-0.038em] text-[#111111]"
@@ -112,7 +113,7 @@ export function ProjectsGallery() {
                       >
                         {project.title}
                       </h3>
-                      <p className="mt-2 max-w-[54ch] text-[0.92rem] font-light leading-[1.6] text-[#111111]/65">
+                      <p className="mt-2 max-w-[54ch] text-[0.92rem] font-normal leading-[1.6] text-[#111111]/70">
                         {project.subtitle}
                       </p>
                     </div>

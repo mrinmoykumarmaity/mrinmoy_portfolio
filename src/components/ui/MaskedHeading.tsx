@@ -9,6 +9,7 @@ import { useSmoothScroll } from '../providers/SmoothScrollProvider';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface MaskedHeadingProps {
+  id?: string;
   text: string;
   as?: 'h2' | 'h3' | 'p' | 'span';
   className?: string;
@@ -17,6 +18,7 @@ interface MaskedHeadingProps {
 }
 
 export function MaskedHeading({
+  id,
   text,
   as = 'h2',
   className = '',
@@ -58,7 +60,7 @@ export function MaskedHeading({
   if (as === 'span') {
     return (
       <span ref={containerRef} className="block">
-        <Tag className={className} aria-label={text.replace(/\n/g, ' ')}>
+        <Tag id={id} className={className} aria-label={text.replace(/\n/g, ' ')}>
           {lines.map((line, lineIndex) => {
             const words = line.split(' ');
             return (
@@ -85,7 +87,7 @@ export function MaskedHeading({
 
   return (
     <div ref={containerRef}>
-      <Tag className={className} aria-label={text.replace(/\n/g, ' ')}>
+      <Tag id={id} className={className} aria-label={text.replace(/\n/g, ' ')}>
         {lines.map((line, lineIndex) => {
           const words = line.split(' ');
           return (

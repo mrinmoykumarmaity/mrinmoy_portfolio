@@ -6,6 +6,7 @@ import { getProjectBySlug, PORTFOLIO } from '@/data/portfolio';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ProjectVisual } from '@/components/sections/ProjectVisual';
+import { ProjectArchitectureDiagram } from '@/components/sections/ProjectArchitectureDiagram';
 
 export function generateStaticParams() {
   return PORTFOLIO.projects.map((project) => ({ slug: project.slug }));
@@ -23,6 +24,15 @@ export async function generateMetadata({
   return {
     title: `${project.title} — ${PORTFOLIO.identity.name}`,
     description: project.summary,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} — ${PORTFOLIO.identity.name}`,
+      description: project.summary,
+      url: `https://mrinmoyai.vercel.app/projects/${project.slug}`,
+      type: 'article',
+    },
   };
 }
 
@@ -149,7 +159,8 @@ export default async function ProjectCaseStudyPage({
                   <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#9200FF]">
                     03 · Technical Architecture
                   </h2>
-                  <ul className="mt-4 space-y-3 border-t border-black/12 pt-4">
+                  <ProjectArchitectureDiagram visualKey={project.visualKey} />
+                  <ul className="mt-5 space-y-3 border-t border-black/12 pt-4">
                     {project.architecture.map((line) => (
                       <li
                         key={line}
@@ -164,7 +175,7 @@ export default async function ProjectCaseStudyPage({
 
                 <div>
                   <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#9200FF]">
-                    04 · Measurable Results &amp; Capabilities
+                    04 · Verification &amp; Test Results
                   </h2>
                   <ul className="mt-4 space-y-3 border-t border-black/12 pt-4">
                     {project.resumeBullets.map((line) => (
@@ -181,6 +192,20 @@ export default async function ProjectCaseStudyPage({
               </div>
 
               <aside className="space-y-10 lg:col-span-5 lg:pl-8">
+                <div className="border-t border-black/12 pt-5">
+                  <h3 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#111111]/45">
+                    Key capabilities
+                  </h3>
+                  <ul className="mt-3 space-y-2.5 text-[0.94rem] font-normal leading-[1.58] text-[#111111]/78">
+                    {project.features.map((feature) => (
+                      <li key={feature} className="flex gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7C3AED]" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
                 <div className="border-t border-black/12 pt-5">
                   <h3 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#111111]/45">
                     Technology stack

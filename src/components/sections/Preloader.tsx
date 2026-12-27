@@ -15,7 +15,7 @@ const SEGMENTS = 10;
 
 const BOOT_LOGS = [
   { verb: 'init', scope: 'portfolio/core', meta: 'next 15' },
-  { verb: 'load', scope: 'projects/github', meta: '5 repos' },
+  { verb: 'load', scope: 'projects/github', meta: '4 projects' },
   { verb: 'compile', scope: 'shaders/liquid', meta: 'webgl sdf' },
   { verb: 'prepare', scope: 'motion/scroll', meta: 'gsap + lenis' },
   { verb: 'verify', scope: 'layout/ui', meta: 'ready' },
@@ -77,7 +77,7 @@ export function Preloader({ active, progressRef, onComplete }: PreloaderProps) {
 
     tl.to(proxy, {
       value: 100,
-      duration: 3.6,
+      duration: 1.35,
       ease: 'power2.inOut',
       onUpdate: () => {
         const rounded = Math.round(proxy.value);
@@ -91,7 +91,7 @@ export function Preloader({ active, progressRef, onComplete }: PreloaderProps) {
       },
     });
 
-    const safetyTimer = window.setTimeout(finishIntro, 4800);
+    const safetyTimer = window.setTimeout(finishIntro, 2400);
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
