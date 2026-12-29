@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Info } from 'lucide-react';
 import { getProjectBySlug, PORTFOLIO } from '@/data/portfolio';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ProjectVisual } from '@/components/sections/ProjectVisual';
 import { ProjectArchitectureDiagram } from '@/components/sections/ProjectArchitectureDiagram';
+import { ProjectScreenshotGallery } from '@/components/sections/ProjectScreenshotGallery';
 
 export function generateStaticParams() {
   return PORTFOLIO.projects.map((project) => ({ slug: project.slug }));
@@ -107,14 +108,24 @@ export default async function ProjectCaseStudyPage({
                     rel="noopener noreferrer"
                     className="bg-gradient-brand inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-normal text-white transition-opacity hover:opacity-90"
                   >
-                    <span>Live Demo</span>
+                    <span>Live Project</span>
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                   </a>
                 )}
               </div>
             </div>
 
-            <div className="mt-12 aspect-[16/8.2] max-h-[540px] overflow-hidden rounded-3xl border border-white/12">
+            {project.liveIsTemporary && project.liveAvailabilityNote ? (
+              <div className="mt-8 flex items-start gap-3 rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-[0.82rem] leading-[1.55] text-white/75">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#EF008C]" strokeWidth={1.7} aria-hidden="true" />
+                <p>
+                  <strong className="font-medium text-white">Temporary demo notice:</strong>{' '}
+                  {project.liveAvailabilityNote}
+                </p>
+              </div>
+            ) : null}
+
+            <div className="mt-10 aspect-[16/8.2] max-h-[540px] overflow-hidden rounded-3xl border border-white/12">
               <ProjectVisual project={project} />
             </div>
           </div>
@@ -122,18 +133,41 @@ export default async function ProjectCaseStudyPage({
 
         <section className="white-transition-sheet rounded-t-[40px] rounded-b-[40px] bg-white py-20 text-[#111111] sm:py-28">
           <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
-            <div className="mb-16 grid grid-cols-1 gap-6 border-b border-black/12 pb-12 sm:grid-cols-3">
-              {project.highlights.map((metric) => (
-                <div key={metric.label}>
-                  <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#111111]/45">
-                    {metric.label}
-                  </p>
-                  <p className="mt-2 text-[clamp(1.6rem,3vw,2.4rem)] font-light tracking-[-0.03em] text-[#111111]">
-                    {metric.value}
-                  </p>
+            {project.verifiedMetrics && project.verifiedMetrics.length > 0 ? (
+              <div className="mb-16 border-b border-black/12 pb-12">
+                <p className="mb-6 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#111111]/48">
+                  Verified metrics (synthetic evaluation &amp; repository test suite)
+                </p>
+                <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+                  {project.verifiedMetrics.map((metric) => (
+                    <div key={metric.label} className="border-t border-black/10 pt-4">
+                      <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[#111111]/48">
+                        {metric.label}
+                      </p>
+                      <p className="mt-1.5 text-[clamp(1.55rem,2.6vw,2.2rem)] font-light tracking-[-0.03em] text-[#111111] tabular-nums">
+                        {metric.value}
+                      </p>
+                      <p className="mt-1 text-[0.78rem] leading-[1.45] text-[#111111]/60">
+                        {metric.note}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="mb-16 grid grid-cols-1 gap-6 border-b border-black/12 pb-12 sm:grid-cols-3">
+                {project.highlights.map((metric) => (
+                  <div key={metric.label}>
+                    <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#111111]/45">
+                      {metric.label}
+                    </p>
+                    <p className="mt-2 text-[clamp(1.6rem,3vw,2.4rem)] font-light tracking-[-0.03em] text-[#111111]">
+                      {metric.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
 
             <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
               <div className="space-y-12 lg:col-span-7">
@@ -241,6 +275,13 @@ export default async function ProjectCaseStudyPage({
                 </div>
               </aside>
             </div>
+
+            {project.gallery && project.gallery.length > 0 ? (
+              <ProjectScreenshotGallery
+                screenshots={project.gallery}
+                projectTitle={project.title}
+              />
+            ) : null}
 
             <div className="mt-24 border-t border-black/12 pt-12">
               <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#111111]/45">

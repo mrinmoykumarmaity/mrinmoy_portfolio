@@ -15,7 +15,7 @@ const SEGMENTS = 10;
 
 const BOOT_LOGS = [
   { verb: 'init', scope: 'portfolio/core', meta: 'next 15' },
-  { verb: 'load', scope: 'projects/github', meta: '4 projects' },
+  { verb: 'load', scope: 'projects/github', meta: '5 projects' },
   { verb: 'compile', scope: 'shaders/liquid', meta: 'webgl sdf' },
   { verb: 'prepare', scope: 'motion/scroll', meta: 'gsap + lenis' },
   { verb: 'verify', scope: 'layout/ui', meta: 'ready' },

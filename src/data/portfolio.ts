@@ -8,6 +8,20 @@ export interface ExpertiseItem {
   exampleProjectSlug: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  isPortrait?: boolean;
+}
+
+export interface ProjectVerifiedMetric {
+  label: string;
+  value: string;
+  note: string;
+}
+
 export interface ProjectCaseStudy {
   slug: string;
   number: string;
@@ -17,9 +31,13 @@ export interface ProjectCaseStudy {
   category: string;
   githubUrl: string;
   liveUrl?: string;
-  visualKey: 'own-ai' | 'vectordb-rag' | 'resumeparser-ai' | 'packet-analyzer';
+  releaseTag?: string;
+  flagship?: boolean;
+  liveIsTemporary?: boolean;
+  liveAvailabilityNote?: string;
+  visualKey: 'tracepilot' | 'own-ai' | 'vectordb-rag' | 'resumeparser-ai' | 'packet-analyzer';
   screenshotSrc?: string;
-  layoutVariant: 'wide-left' | 'tall-right' | 'center-offset' | 'wide-right';
+  layoutVariant: 'full-flagship' | 'wide-left' | 'tall-right' | 'center-offset' | 'wide-right';
   summary: string;
   resumeBullets: readonly string[];
   problem: string;
@@ -30,6 +48,8 @@ export interface ProjectCaseStudy {
   contribution: string;
   verificationNote: string;
   highlights: readonly { label: string; value: string }[];
+  verifiedMetrics?: readonly ProjectVerifiedMetric[];
+  gallery?: readonly ProjectScreenshot[];
 }
 
 export interface SkillGroup {
@@ -263,11 +283,165 @@ export const PORTFOLIO = {
     },
   ] satisfies ExpertiseItem[],
 
-  /** Prioritized exact order requested by the user, grounded verbatim in public/resume.pdf */
+  /** TracePilot flagship first, followed by the 4 existing featured projects */
   projects: [
     {
-      slug: 'candidate-ai-representative',
+      slug: 'tracepilot-ai',
       number: '01',
+      title: 'TracePilot — AI-Powered Incident Investigation and Root Cause Analysis Platform',
+      subtitle: 'Flagship · 9-Node LangGraph Workflow, Isolation Forest ML & Evidence-Backed RAG',
+      period: 'v7.0.0-release-stable',
+      category: 'Flagship · AI Agents · Full-Stack',
+      releaseTag: 'v7.0.0-release-stable',
+      flagship: true,
+      githubUrl: 'https://github.com/mrinmoykumarmaity/tracepilot-ai',
+      liveUrl: 'https://dare-acute-charity-steam.trycloudflare.com',
+      liveIsTemporary: true,
+      liveAvailabilityNote:
+        'Temporary Cloudflare HTTP/2 tunnel active only while the host machine runs (sample-only guest access with daily AI quota and automatic rules-only fallback). If unreachable, explore the verified screenshots below or run the Docker Compose stack from GitHub.',
+      visualKey: 'tracepilot',
+      screenshotSrc: '/projects/tracepilot/06_ai_comparison.png',
+      layoutVariant: 'full-flagship',
+      summary:
+        'Evidence-backed incident investigation platform that correlates JSONL application logs and optional offline PCAP captures using deterministic rules first, Isolation Forest anomaly detection, ChromaDB runbook RAG, and a 9-node LangGraph workflow with strict citation verification and PDF report export.',
+      resumeBullets: [
+        'Architected a 9-node LangGraph agentic investigation workflow coordinating log parsing, offline PCAP analysis, Isolation Forest anomaly detection (iforest-v1.2.0), ChromaDB runbook retrieval, hybrid AI root-cause analysis, recommendation generation, evidence verification, and PDF export.',
+        'Enforced triple-layer privacy boundaries keeping private uploaded logs strictly on local Ollama while restricting Groq API calls exclusively to verified synthetic samples, with automatic rules-only fallback when citations fail validation.',
+        'Built a FastAPI + SQLAlchemy + Alembic backend across 16 database tables (MySQL 8.4 and SQLite) paired with a dedicated Python worker daemon using 15 s renewable leases, cross-container heartbeats, and cross-process atomic AI quota buckets.',
+        'Validated against 270 independent synthetic evaluation windows (95.19% accuracy, 96.81% F1-score, 0.00% FPR; dns_failures 20/30 noted as limitation) and 97/97 automated tests passing with 91% statement coverage (with documented exclusions).',
+      ],
+      problem:
+        'During production outages, engineers spend critical minutes correlating noisy JSON logs, packet captures, and troubleshooting runbooks. Feeding raw logs straight to external LLMs risks hallucinated root causes and leaking sensitive data.',
+      solution:
+        'TracePilot runs deterministic Python rules first across 8 canonical failure classes (plus healthy and inconclusive abstentions), adds an independent Isolation Forest anomaly gate trained on healthy baselines, retrieves versioned runbooks from ChromaDB, and requires every LLM sentence to cite verified evidence IDs (E01–E03) and runbook sections (R01–R08) or fall back automatically to the rules-only report.',
+      architecture: [
+        'Frontend & Proxy: React 19, Vite 6, TypeScript, Tailwind CSS (light/dark tokens), Recharts, and Nginx serving desktop and mobile workspaces',
+        'FastAPI REST API (/api/v1) with Pydantic v2, Argon2id password hashing, HS256 JWT (exp/iat/iss/aud), sliding-window rate limiting, and secret-scrubbing JSON logs',
+        'Dedicated Python worker daemon with 15 s renewable leases, 5 s heartbeat, SELECT ... FOR UPDATE SKIP LOCKED on MySQL, exponential backoff, and atomic SQL AI quota buckets',
+        'Persistence & AI: 16 database tables (MySQL 8.4 via Docker Compose or SQLite standalone), Alembic migrations (0001–0004), ChromaDB persistent vector store, Isolation Forest (iforest-v1.2.0), local Ollama (llama3.2 + nomic-embed-text), and Groq (synthetic samples only)',
+      ],
+      features: [
+        '9-node LangGraph investigation pipeline with strict evidence-verification gate',
+        'Hybrid AI router supporting Auto, Ollama (private offline), Groq (synthetic samples only), and side-by-side Compare Both',
+        '7 built-in synthetic incident scenarios (INC-042 + PCAP, 503, 401, NXDOMAIN, Timeout, Healthy, Ambiguous)',
+        'Downloadable ReportLab PDF incident reports and incident-specific cited AI chatbot',
+      ],
+      stack: [
+        'Python',
+        'FastAPI',
+        'React',
+        'TypeScript',
+        'LangGraph',
+        'Groq',
+        'Ollama',
+        'ChromaDB',
+        'MySQL',
+        'Docker',
+        'Isolation Forest',
+        'RAG',
+      ],
+      contribution:
+        'Designed and implemented the full-stack platform end to end: FastAPI REST API, 16-table MySQL/SQLite schema with Alembic migrations, dedicated worker daemon, 9-node LangGraph pipeline, Isolation Forest evaluation harness, ChromaDB RAG, triple-layer privacy isolation, React/TypeScript UI, Docker Compose stacks, and 97 automated tests.',
+      verificationNote:
+        'Metrics extracted directly from the tracepilot-ai repository README and v7.0.0-release-stable evaluation reports. All ML evaluations are synthetic (no production traffic claimed); dns_failures recall is 20/30 (66.7%), and 91% statement coverage excludes __init__.py, seed.py, and worker/app_worker/main.py.',
+      highlights: [
+        { label: 'Agentic workflow', value: '9 nodes' },
+        { label: 'Synthetic ML F1', value: '96.81%' },
+        { label: 'Automated tests', value: '97 / 97' },
+      ],
+      verifiedMetrics: [
+        {
+          label: 'Agentic workflow',
+          value: '9-node',
+          note: 'LangGraph investigation pipeline with strict citation gate',
+        },
+        {
+          label: 'Synthetic ML accuracy',
+          value: '95.19%',
+          note: 'iforest-v1.2.0 on held-out synthetic validation (seed 91827364)',
+        },
+        {
+          label: 'Synthetic ML F1-score',
+          value: '96.81%',
+          note: '1.0000 precision · 0.9381 recall · 0.00% FPR (DNS: 20/30)',
+        },
+        {
+          label: 'Validation windows',
+          value: '270',
+          note: 'Independent synthetic validation windows (not live traffic)',
+        },
+        {
+          label: 'Automated tests',
+          value: '97 / 97',
+          note: 'Unit, integration, router & cross-process quota tests passing',
+        },
+        {
+          label: 'Statement coverage',
+          value: '91%',
+          note: '4,424 stmts, 393 missed (excludes __init__.py, seed.py, worker main)',
+        },
+        {
+          label: 'Database tables',
+          value: '16',
+          note: 'MySQL 8.4 (Docker default) & SQLite via Alembic 0001–0004',
+        },
+        {
+          label: 'Incident scenarios',
+          value: '7',
+          note: 'Built-in synthetic logs (+ TCP .pcap) for zero-setup demos',
+        },
+      ],
+      gallery: [
+        {
+          src: '/projects/tracepilot/06_ai_comparison.png',
+          alt: 'TracePilot side-by-side AI comparison on synthetic incident INC-042',
+          title: 'Side-by-Side AI Comparison (INC-042)',
+          caption:
+            'Verified Groq report citing E01–E03 and R01:v1:s1–s3 next to graceful Ollama timeout fallback and Isolation Forest (iforest-v1.2.0) findings.',
+        },
+        {
+          src: '/projects/tracepilot/03_dashboard.png',
+          alt: 'TracePilot investigation workspace showing 7 built-in synthetic scenarios',
+          title: 'Investigation Workspace & 7 Scenarios',
+          caption:
+            'Live provider status bar (Ollama, Groq synthetic-only, ChromaDB RAG 24 chunks) and all 7 curated synthetic incident scenarios.',
+        },
+        {
+          src: '/projects/tracepilot/12_dark_mode.png',
+          alt: 'TracePilot dark mode workspace interface',
+          title: 'Dark Mode Workspace',
+          caption:
+            'Theme-token dark interface supporting Auto, Ollama (private offline), Groq (synthetic only), and Compare Both analysis modes.',
+        },
+        {
+          src: '/projects/tracepilot/01_landing_page.png',
+          alt: 'TracePilot full landing page overview',
+          title: 'Platform Landing Page (Synthetic Snapshot)',
+          caption:
+            'Overview of pipeline stages, privacy boundaries, and architecture. Earlier repository snapshot shows pre-v7.0.0 test counts (89/89 vs v7.0.0 97/97).',
+          isPortrait: true,
+        },
+        {
+          src: '/projects/tracepilot/09_analytics.png',
+          alt: 'TracePilot analytics and ML evaluation dashboard',
+          title: 'Analytics & ML Evaluation (Synthetic Snapshot)',
+          caption:
+            'SQL telemetry, anomaly logs, confusion matrix, and provider latency comparisons. Earlier repository snapshot shows 200 windows prior to the 270-window v7.0.0 run.',
+          isPortrait: true,
+        },
+        {
+          src: '/projects/tracepilot/11_mobile_dashboard.png',
+          alt: 'TracePilot mobile responsive dashboard at 390x844 viewport',
+          title: 'Mobile Responsive Layout (390×844)',
+          caption:
+            'Compact mobile workspace displaying live provider latency badges, investigation KPIs, and stacked scenario launcher.',
+          isPortrait: true,
+        },
+      ],
+    },
+    {
+      slug: 'candidate-ai-representative',
+      number: '02',
       title: 'Candidate AI Representative (Own AI)',
       subtitle: 'Full-Stack Generative AI Assistant · FastAPI & Groq',
       period: 'Aug 2026 – Sep 2026',
@@ -324,7 +498,7 @@ export const PORTFOLIO = {
     },
     {
       slug: 'ai-vectordb-rag-system',
-      number: '02',
+      number: '03',
       title: 'AI-Powered Vector Database and RAG System',
       subtitle: 'Local RAG Pipeline & Vector Search Dashboard',
       period: 'Jul 2026 – Present',
@@ -376,7 +550,7 @@ export const PORTFOLIO = {
     },
     {
       slug: 'resumeparser-ai',
-      number: '03',
+      number: '04',
       title: 'ResumeParser AI — Candidate Screening System',
       subtitle: 'NLP Extraction & 0–100 Job-Description Matching',
       period: 'Jul 2026',
@@ -419,7 +593,7 @@ export const PORTFOLIO = {
     },
     {
       slug: 'python-dpi-packet-analyzer',
-      number: '04',
+      number: '05',
       title: 'Python DPI Packet Analyzer',
       subtitle: 'Pure-Python Deep Packet Inspection & PCAP Rule Engine',
       period: 'Aug 2026',

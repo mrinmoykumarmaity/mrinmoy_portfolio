@@ -6,10 +6,34 @@ interface DiagramNode {
   accent?: boolean;
 }
 
+const TRACEPILOT_AGENTS = [
+  { num: '01', name: 'Incident Investigation' },
+  { num: '02', name: 'Log Analysis' },
+  { num: '03', name: 'Network Analysis (PCAP)' },
+  { num: '04', name: 'Anomaly Detection (IForest)' },
+  { num: '05', name: 'RAG Retrieval (ChromaDB)' },
+  { num: '06', name: 'Root Cause Analysis (Hybrid)' },
+  { num: '07', name: 'Recommendation' },
+  { num: '08', name: 'Evidence Verification Gate' },
+  { num: '09', name: 'Report Generation (PDF)' },
+] as const;
+
 const ARCHITECTURE_FLOWS: Record<
   ProjectCaseStudy['visualKey'],
   { caption: string; ariaLabel: string; nodes: readonly DiagramNode[] }
 > = {
+  tracepilot: {
+    caption: 'Docker Compose · FastAPI + Worker + MySQL + ChromaDB + Hybrid AI',
+    ariaLabel:
+      'TracePilot system architecture: Browser connects through Nginx to the FastAPI REST API, which persists data across 16 MySQL or SQLite tables and queues jobs for a dedicated Python worker daemon running the 9-node LangGraph workflow with Isolation Forest, ChromaDB RAG, local Ollama, and sample-only Groq, producing a verified incident report and downloadable PDF.',
+    nodes: [
+      { title: 'React + Nginx', sub: 'Desktop & mobile UI' },
+      { title: 'FastAPI API', sub: '/api/v1 · JWT · RBAC', accent: true },
+      { title: 'MySQL + Worker', sub: '16 tables · 15s lease' },
+      { title: 'LangGraph AI', sub: '9 nodes · RAG · ML' },
+      { title: 'Verified Report', sub: 'Citations + PDF' },
+    ],
+  },
   'own-ai': {
     caption: 'Split Vercel + Render streaming architecture',
     ariaLabel:
@@ -62,9 +86,10 @@ export function ProjectArchitectureDiagram({
   visualKey: ProjectCaseStudy['visualKey'];
 }) {
   const flow = ARCHITECTURE_FLOWS[visualKey];
-  const nodeWidth = 176;
-  const gap = 28;
-  const startX = 16;
+  const isCompactFive = flow.nodes.length === 5;
+  const nodeWidth = isCompactFive ? 164 : 176;
+  const gap = isCompactFive ? 18 : 28;
+  const startX = 12;
   const totalWidth = startX * 2 + flow.nodes.length * nodeWidth + (flow.nodes.length - 1) * gap;
 
   return (
@@ -116,9 +141,9 @@ export function ProjectArchitectureDiagram({
                 {node.title}
               </text>
               <text
-                x={x + 14}
+                x={x + 12}
                 y={76}
-                fontSize="10.5"
+                fontSize={isCompactFive ? '9.6' : '10.5'}
                 fontFamily="var(--font-geist-mono), monospace"
                 fill={isAccent ? 'rgba(255,255,255,0.72)' : 'rgba(17,17,17,0.58)'}
               >
@@ -181,6 +206,34 @@ export function ProjectArchitectureDiagram({
           </li>
         ))}
       </ol>
+
+      {visualKey === 'tracepilot' ? (
+        <div className="mt-5 border-t border-black/10 pt-4">
+          <p className="mb-3 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-[#111111]/55">
+            9-node LangGraph agentic investigation workflow
+          </p>
+          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {TRACEPILOT_AGENTS.map((agent) => {
+              const isGate = agent.num === '08';
+              return (
+                <li
+                  key={agent.num}
+                  className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 font-mono text-[0.7rem] ${
+                    isGate
+                      ? 'border-[#7C3AED]/45 bg-[#F6F2FE] text-[#111111]'
+                      : 'border-black/10 bg-white text-[#111111]/82'
+                  }`}
+                >
+                  <span className="shrink-0 text-[#7C3AED]">{agent.num}</span>
+                  <span className="truncate font-sans text-[0.76rem] font-normal">
+                    {agent.name}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ) : null}
     </figure>
   );
 }
